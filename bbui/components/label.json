@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "BBUI label",
+  "description": "shadcn label (radix-vega) with BBUI's changes: variants muted, success, warning, destructive.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "components/label.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Label as LabelPrimitive } from \"radix-ui\"\n\n// BBUI extension: colour variants.\nconst labelColors = {\n  default: \"\",\n  muted: \"text-muted-foreground\",\n  success: \"text-success\",\n  warning: \"text-warning\",\n  destructive: \"text-destructive\",\n}\n\nfunction Label({\n  className,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<typeof LabelPrimitive.Root> & {\n  variant?: keyof typeof labelColors\n}) {\n  return (\n    <LabelPrimitive.Root\n      data-slot=\"label\"\n      data-variant={variant}\n      className={cn(\n        \"flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n        labelColors[variant],\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Label }\n"
+    }
+  ]
+}

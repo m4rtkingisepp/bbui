@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "BBUI progress",
+  "description": "shadcn progress (radix-vega) with BBUI's changes: variants success, warning, destructive.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "components/progress.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\nimport { Progress as ProgressPrimitive } from \"radix-ui\"\n\n// BBUI extension: colour variants.\nconst progressColors = {\n  default: \"bg-primary\",\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  destructive: \"bg-destructive\",\n}\n\nfunction Progress({\n  className,\n  value,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<typeof ProgressPrimitive.Root> & {\n  variant?: keyof typeof progressColors\n}) {\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      data-variant={variant}\n      className={cn(\n        \"relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full bg-muted\",\n        className\n      )}\n      {...props}\n    >\n      <ProgressPrimitive.Indicator\n        data-slot=\"progress-indicator\"\n        className={cn(\"size-full flex-1 transition-all\", progressColors[variant])}\n        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}\n      />\n    </ProgressPrimitive.Root>\n  )\n}\n\nexport { Progress }\n"
+    }
+  ]
+}

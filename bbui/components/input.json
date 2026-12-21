@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "BBUI input",
+  "description": "shadcn input (radix-vega) with BBUI's changes: size lg (50).",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "components/input.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n// BBUI extension: size=\"lg\" (50 px high, 16 px side padding, 16 px text). A number is still\n// passed on as the HTML `size` attribute, so stock components that forward it keep working.\nfunction Input({\n  className,\n  type,\n  size = \"default\",\n  ...props\n}: Omit<React.ComponentProps<\"input\">, \"size\"> & {\n  size?: \"default\" | \"lg\" | number\n}) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      data-size={typeof size === \"number\" ? \"default\" : size}\n      size={typeof size === \"number\" ? size : undefined}\n      className={cn(\n        \"h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40\",\n        size === \"lg\" && \"h-12.5 px-4 md:text-base\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Input }\n"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+"use client"
+// Template for a project's own check page. Copy it and layout.tsx to app/bbui-check/ in the
+// project, then put one tagged specimen here for every `measure` row in bbui-components.json:
+// data-check="<id>" on the element to measure. Use BBUI's default text ("{{label}}") so widths
+// can be compared with the Figma component. ?mode=dark puts the page in Dark.
+import { Suspense, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
+
+function Specimens() {
+  return (
+    <div className="flex flex-col items-start gap-6">
+      {/* <Kbd data-check="kbd">{"{{label}}"}</Kbd> */}
+    </div>
+  )
+}
+
+function Inner() {
+  const dark = useSearchParams().get("mode") === "dark"
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark)
+    document.documentElement.classList.toggle("light", !dark)
+  }, [dark])
+  return (
+    <div className="p-8">
+      <Specimens />
+    </div>
+  )
+}
+
+export default function Page() {
+  return (
+    <Suspense>
+      <Inner />
+    </Suspense>
+  )
+}

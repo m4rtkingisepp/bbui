@@ -1,0 +1,12 @@
+// Route layout for the preset check: loads Geist under the family name BBUI's theme asks for,
+// and switches off transitions so a forced hover or focus state can be measured at once.
+import "@fontsource-variable/geist"
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="bg-background text-foreground">
+      <style>{"*,*::before,*::after{transition:none!important;animation:none!important}"}</style>
+      {children}
+    </div>
+  )
+}

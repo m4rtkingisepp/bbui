@@ -1,0 +1,74 @@
+[
+  {
+    "name": "avatar",
+    "state": "extended",
+    "target": "components/ui/avatar.tsx",
+    "adds": "size xs (20) and xl (48)"
+  },
+  {
+    "name": "badge",
+    "state": "extended",
+    "target": "components/ui/badge.tsx",
+    "adds": "size lg (28) and xl (32); shape rectangle; variants success, warning, info"
+  },
+  {
+    "name": "button",
+    "state": "extended",
+    "target": "components/ui/button.tsx",
+    "adds": "size xl and icon-xl (48); loading"
+  },
+  {
+    "name": "input",
+    "state": "extended",
+    "target": "components/ui/input.tsx",
+    "adds": "size lg (50)"
+  },
+  {
+    "name": "label",
+    "state": "extended",
+    "target": "components/ui/label.tsx",
+    "adds": "variants muted, success, warning, destructive"
+  },
+  {
+    "name": "progress",
+    "state": "extended",
+    "target": "components/ui/progress.tsx",
+    "adds": "variants success, warning, destructive"
+  },
+  {
+    "name": "toggle",
+    "state": "extended",
+    "target": "components/ui/toggle.tsx",
+    "adds": "size xl (48)"
+  },
+  {
+    "name": "alert",
+    "state": "custom",
+    "target": "components/ui/alert.tsx",
+    "adds": "destructive is tinted (override); variants secondary, success, warning, info; size sm"
+  },
+  {
+    "name": "dialog",
+    "state": "custom",
+    "target": "components/ui/dialog.tsx",
+    "adds": "title is text-lg semibold (override)",
+    "needs": [
+      "button"
+    ]
+  },
+  {
+    "name": "drawer",
+    "state": "custom",
+    "target": "components/ui/drawer.tsx",
+    "adds": "title is text-lg semibold (override)"
+  },
+  {
+    "name": "sheet",
+    "state": "custom",
+    "target": "components/ui/sheet.tsx",
+    "adds": "title is text-base semibold (override)",
+    "needs": [
+      "button"
+    ]
+  }
+]
