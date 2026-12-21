@@ -123,9 +123,8 @@ Each team works in **its own copy** of the BBUI library file, so they can custom
 create an empty one, but not copy one. So the user makes the copy, and it takes one click:
 
 1. Give them this link and ask them to open it while signed in to Figma:
-   `https://www.figma.com/design/sq30YLSVr8cL9aYDOFvjaB/BBUI-Master/duplicate`
-   It opens a copy of BBUI in their drafts. (If the link only opens the file, they use the file
-   menu → *Duplicate to your drafts*.)
+   `https://www.figma.com/design/z3oVZGAZkevTikqSE57teO/BBUI-Public-v2/duplicate`
+   It makes a copy of BBUI in their drafts and opens it; nothing else to click.
 2. Ask where the copy should live: which team and project. Tell them to move it there in Figma
    (drag it from Drafts, or file menu → *Move to project*) and to rename it if they like. You
    can't move files either. Don't bring up publishing it as a team library unless they ask; it
