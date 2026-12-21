@@ -20,8 +20,10 @@ When the request that brought you here came from the BoilingOS app, it already c
 that the folder you are in is the project root (set the app up **in this folder**, never in a
 subfolder), the link to the user's copy of the library if they made one, and where the design
 screens go (a Figma project link: create the design file there; a file link: work in that file;
-neither: a page inside the library copy). Treat those as answered, don't ask them again, and ask
-only what is left (for a new project: the framework).
+neither: a page inside the library copy), and for a new project the framework, unless it says to
+ask. Treat those as answered and don't ask them again. Skip question 3 ("What first"): only set
+up, then stop and say what you did. When the folder is empty, say so plainly ("This is a new
+project, so I'll create the app here"), not as something missing.
 
 ## 1. Ask the user where they want to start
 
