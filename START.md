@@ -14,6 +14,15 @@ Clone this repository into a temporary folder **outside** the user's project (fo
 system temp folder). Don't clone it into the project and don't add it as a dependency. Below,
 `KIT` is that folder.
 
+## If BoilingOS started you
+
+When the request that brought you here came from the BoilingOS app, it already carries answers:
+that the folder you are in is the project root (set the app up **in this folder**, never in a
+subfolder), the link to the user's copy of the library if they made one, and where the design
+screens go (a Figma project link: create the design file there; a file link: work in that file;
+neither: a page inside the library copy). Treat those as answered, don't ask them again, and ask
+only what is left (for a new project: the framework).
+
 ## 1. Ask the user where they want to start
 
 Ask these in one round, as short multiple-choice questions, before changing anything. Skip a
