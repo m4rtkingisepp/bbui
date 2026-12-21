@@ -24,6 +24,11 @@ neither: a page inside the library copy), and for a new project the framework, u
 ask. Treat those as answered and don't ask them again. Skip question 3 ("What first"): only set
 up, then stop and say what you did. When the folder is empty, say so plainly ("This is a new
 project, so I'll create the app here"), not as something missing.
+When the screens go in a design file of their own (a project or file link), that file can use
+BBUI components only once the user's library copy is published as a team library, which only
+they can do. Check whether it is; if not, end with the steps (move the copy from Drafts into a
+team project, open it, Assets, then Publish), not an open question. Close by saying their next
+session starts from the BoilingOS dashboard, not by telling them to open an agent in the folder.
 
 ## 1. Ask the user where they want to start
 
