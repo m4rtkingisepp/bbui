@@ -73,8 +73,22 @@ npx shadcn@latest init -t next -b radix -p vega -n <app-name>   # or -t vite / -
 
 Add `--yes` to shadcn commands; without it they stop at a prompt you can't answer. The command
 creates the folder `<app-name>` itself, so that folder must not exist yet. Tell the user the app
-will be in that folder and ask if that is fine; if they want it at the root of the current
-folder, scaffold into a subfolder and move its contents up. **The app's folder is the project's
+will be in that folder and ask if that is fine. If the app belongs at the root of the current
+folder (always the case when BoilingOS started you), scaffold into a subfolder and move it up
+with care:
+
+1. Before scaffolding, list what the current folder already holds, hidden files included.
+2. Scaffold into a subfolder named after the app. Give it a name nothing in the folder has.
+3. Compare names. If anything the subfolder holds (`.gitignore`, `README.md`, `.git`, …) already
+   exists in the current folder, stop: say which names clash and ask the user, never overwrite.
+   An empty folder, or one holding only `boilingos.json` and `.boilingos/`, has no clash.
+4. Move everything up, hidden files included, and remove the now-empty subfolder. If the
+   scaffold made its own `.git` there and the current folder is already a repository, delete
+   the subfolder's `.git` instead of moving it.
+5. Check `package.json`'s `name` is the app's name, then run the install once more from the
+   root so nothing points at the old path.
+
+**The app's folder is the project's
 root from here on**: the kit's files and the agent instructions go inside it, and the user
 should start their agent in that folder next time. Say so at the end of setup.
 
@@ -117,8 +131,9 @@ should start their agent in that folder next time. Say so at the end of setup.
 6. Run the dev server once and check the theme is in: the page answers, the global CSS file
    has BBUI's colours (`--primary: oklch(0.216 0.006 55.808)` in `:root`), and, if you can open
    a browser, the body's font is Geist. The scaffold follows the computer's light or dark
-   setting; BBUI builds are checked in **Light**, so force Light when you measure and tell the
-   user.
+   setting, and setup leaves that as it is. BBUI builds are checked in **Light**, so force
+   Light when you measure. This is how every BBUI project works, not a finding: leave it out
+   of what you tell the user at the end of setup.
 7. If the project is a git repository, commit this clean state (ask first if the project
    existed before). Sending changes back to Figma later relies on `git diff`.
 
