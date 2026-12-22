@@ -36,6 +36,8 @@ change. So keep the list short, and write the code change next to every entry.
 | Sheet title | `text-base/semibold` | 14 px medium, inherited the same way | Same reason | `SheetTitle`: add `text-base font-semibold` |
 | Drawer title | `text-lg/semibold` | medium, no size set | Same reason | `DrawerTitle`: add `text-lg font-semibold` |
 | Alert `destructive` | Tinted: `destructive/10` fill, no border, normal text colour | Card fill, border, red text | Matches BBUI's `success`, `warning` and `info` alerts | `Alert variant="destructive"`: `border-transparent bg-destructive/10 text-foreground` |
+| Tabs `line` | A list 45 high (8 px above and below 29 px triggers) with a 1 px bottom border; the active tab's 2 px line sits on the trigger's bottom edge | A list 36 high, no border, the line 5 px below the trigger | The library's line tabs were drawn this way and screens are built from them; found when a built page came out 9 px short (2026-12-22) | `TabsList variant="line"`: `h-auto border-b px-1 pt-2 pb-[7px]`; `TabsTrigger` in a line list: `h-[29px]`, `after:bottom-0` |
+| ItemMedia `icon` | A 32 px box: `muted` fill, 1 px border, `rounded-sm`, 16 px icon | A bare 16 px icon | The library's Item has the box (it follows shadcn's default style here, not vega); found the same day | `ItemMedia variant="icon"`: add `size-8 rounded-sm border bg-muted` |
 
 In Figma an overridden component says so in its description ("BBUI override: …").
 
@@ -46,7 +48,7 @@ In Figma an overridden component says so in its description ("BBUI override: …
 | Button, IconButton, Toggle | `size=xl` (48) |
 | IconButton | A component of its own (shadcn uses Button with `size="icon"`) |
 | Input | `size=lg` (50) |
-| Badge | `size=lg` (28: `h-7 px-2.5 text-sm`) and `xl` (32: `h-8 px-3 text-sm`); `shape=rectangle` (`rounded-lg`); variants `success`, `warning`, `info` (`bg-success text-success-foreground` and so on); hover, focus and disabled states |
+| Badge | `size=lg` (28: `h-7 px-2.5 text-sm`) and `xl` (32: `h-8 px-3 text-sm`), both with a 16 px icon and a 6 px gap (`gap-1.5 [&>svg]:size-4!`; the default size keeps stock's 12 and 4); `shape=rectangle` (`rounded-lg`); variants `success`, `warning`, `info` (`bg-success text-success-foreground` and so on); hover, focus and disabled states |
 | Alert | `size=sm`; variants `secondary`, `success`, `warning`, `info` (as the `destructive` override: `border-transparent bg-<name>/10 text-foreground`, description in `text-foreground`) |
 | Avatar | `size=xs` (20) and `xl` (48) |
 | Label, Progress | Colour variants |
@@ -56,7 +58,7 @@ In Figma an overridden component says so in its description ("BBUI override: …
 Extensions are marked "BBUI extension." in the component description.
 
 **Shipped as code:** Avatar, Badge, Button, Input, Label, Progress, Toggle, Alert, Dialog,
-Drawer and Sheet have their extensions and overrides in a file BBUI ships
+Drawer, Sheet, Tabs and Item have their extensions and overrides in a file BBUI ships
 (`bbui/components/<name>.json`, installed in place of the stock file). Not
 shipped yet: Stepper, Date Picker, ProgressCircle, SocialButton, IconButton, Sonner.
 
@@ -136,7 +138,7 @@ In BBUI Master the component pages are grouped under `Stock`, `Extended` and `Cu
 pages, and the `Index` page lists them with what is extended or custom.
 
 BBUI's own extensions and overrides are the two tables above; that makes Button, IconButton,
-Toggle, Input, Badge, Avatar, Label and Progress **extended**, and Dialog, Sheet, Drawer, Alert,
+Toggle, Input, Badge, Avatar, Label and Progress **extended**, and Dialog, Sheet, Drawer, Alert, Tabs, Item,
 Stepper, ProgressCircle, SocialButton and Date Picker **custom**. Two more are custom in Figma
 with **no code written yet**, so a build of them is stock until it is:
 

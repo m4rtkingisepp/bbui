@@ -9,7 +9,7 @@
     "name": "badge",
     "state": "extended",
     "target": "components/ui/badge.tsx",
-    "adds": "size lg (28) and xl (32); shape rectangle; variants success, warning, info"
+    "adds": "size lg (28) and xl (32), with 16 px icons; shape rectangle; variants success, warning, info"
   },
   {
     "name": "button",
@@ -69,6 +69,21 @@
     "adds": "title is text-base semibold (override)",
     "needs": [
       "button"
+    ]
+  },
+  {
+    "name": "tabs",
+    "state": "custom",
+    "target": "components/ui/tabs.tsx",
+    "adds": "the line list is 45 high with a bottom border, the active line on the trigger (override)"
+  },
+  {
+    "name": "item",
+    "state": "custom",
+    "target": "components/ui/item.tsx",
+    "adds": "ItemMedia icon sits in a 32 px bordered box (override)",
+    "needs": [
+      "separator"
     ]
   }
 ]
